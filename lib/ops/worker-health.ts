@@ -1,8 +1,18 @@
 import { getRedisConnection } from "@/lib/queue/client";
+import { isInlineWorker } from "@/lib/queue/worker-mode";
 
 const WORKER_HEALTH_KEY = "health:worker:dm";
 const WORKER_ALERTS_KEY = "alerts:worker:dm";
 const WORKER_HEARTBEAT_TTL_SECONDS = 120;
+// The inline worker only beats when a webhook or a tick wakes it, and GitHub
+// can start scheduled ticks late.
+const INLINE_HEARTBEAT_TTL_SECONDS = 3 * 60 * 60;
+
+function heartbeatTtlSeconds(): number {
+  return isInlineWorker()
+    ? INLINE_HEARTBEAT_TTL_SECONDS
+    : WORKER_HEARTBEAT_TTL_SECONDS;
+}
 
 export interface WorkerHeartbeat {
   status: "running";
@@ -51,7 +61,7 @@ export async function recordWorkerHeartbeat(
     WORKER_HEALTH_KEY,
     JSON.stringify(payload),
     "EX",
-    WORKER_HEARTBEAT_TTL_SECONDS
+    heartbeatTtlSeconds()
   );
 }
 
@@ -66,7 +76,7 @@ export async function getWorkerHealth(): Promise<WorkerHealth> {
 
   const ageMs = Date.now() - new Date(heartbeat.checkedAt).getTime();
   return {
-    healthy: ageMs <= WORKER_HEARTBEAT_TTL_SECONDS * 1000,
+    healthy: ageMs <= heartbeatTtlSeconds() * 1000,
     heartbeat,
     ageMs,
   };

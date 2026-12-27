@@ -1,11 +1,15 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db/client";
 import {
   parseCommentEvents,
   verifyWebhookSignature,
 } from "@/lib/meta/webhook";
+import { drainDMQueue } from "@/lib/queue/inline-worker";
 import { processInstagramWebhook } from "@/lib/queue/process-webhook";
+import { isInlineWorker } from "@/lib/queue/worker-mode";
 
+// Leaves the inline worker time to send after the response.
+export const maxDuration = 300;
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
@@ -60,6 +64,10 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
   }
+
+  // Runs once Meta has its answer, also when processing failed halfway: jobs
+  // queued before the failure still have to be sent.
+  if (isInlineWorker()) after(drainDMQueue);
 
   try {
     await processInstagramWebhook({ payload: payload as Parameters<typeof parseCommentEvents>[0], provider: 'META' });

@@ -91,6 +91,15 @@ Note on crons: Vercel's free plan allows each cron to run at most once per day. 
 
 Optional custom domain: if you want `openreply.yoursite.com` instead of the Vercel URL, add it in Vercel under Domains and make it primary. Then update `NEXTAUTH_URL` and the two Meta URLs (Step 7 and Step 8 below) to the new domain, and update the worker's `NEXTAUTH_URL` too, or tracked links in DMs will point at the old domain.
 
+### Without a separate worker (inline mode)
+
+If you have nowhere to run an always-on process, the web app can process the queue itself:
+
+1. Set `DM_WORKER_MODE=inline` on the web app and redeploy. Do not run `npm run worker` as well.
+2. In your GitHub fork, enable Actions, then set your app's URL in `.github/workflows/tick.yml` or in a repository variable `APP_URL`. The `Worker tick` workflow then calls `/api/cron/tick` every 10 minutes.
+
+Each webhook sends its DMs right after answering Meta. Retries, delayed follow-ups, and comments the webhook missed wait for the next webhook or tick, so they can be some minutes late. A daily Vercel cron is the backup if the workflow stops. GitHub pauses scheduled workflows after 60 days without repository activity.
+
 ## Environment variables
 
 Copy `.env.example` to `.env` for local work, or set these in Vercel and Railway for hosting. Zernio credentials are saved in Settings, not environment variables. The Meta variables in the second table are only for direct Meta connections.
