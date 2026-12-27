@@ -93,10 +93,12 @@ Optional custom domain: if you want `openreply.yoursite.com` instead of the Verc
 
 ### Without a separate worker (inline mode)
 
+A full walkthrough of this setup in Spanish, on free plans, is in [guia-gratis-es.md](guia-gratis-es.md).
+
 If you have nowhere to run an always-on process, the web app can process the queue itself:
 
 1. Set `DM_WORKER_MODE=inline` on the web app and redeploy. Do not run `npm run worker` as well.
-2. In your GitHub fork, enable Actions, then set your app's URL in `.github/workflows/tick.yml` or in a repository variable `APP_URL`. The `Worker tick` workflow then calls `/api/cron/tick` every 10 minutes.
+2. In your GitHub fork, enable Actions, then create a repository variable `APP_URL` with your app's URL (Settings, Secrets and variables, Actions, Variables). Without it the job is skipped. The `Worker tick` workflow then calls `/api/cron/tick` every 10 minutes.
 
 Each webhook sends its DMs right after answering Meta. Retries, delayed follow-ups, and comments the webhook missed wait for the next webhook or tick, so they can be some minutes late. A daily Vercel cron is the backup if the workflow stops. GitHub pauses scheduled workflows after 60 days without repository activity.
 
