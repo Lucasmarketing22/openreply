@@ -36,7 +36,7 @@ vi.mock("@/lib/queue/dm-worker", async () => {
 });
 
 const { getDMQueue, getRedisConnection } = await import("@/lib/queue/client");
-const { claimTick, drainDMQueue, runTick } = await import(
+const { claimTick, drainDMQueue, runAfterWebhook, runTick } = await import(
   "@/lib/queue/inline-worker"
 );
 const { getWorkerHealth } = await import("@/lib/ops/worker-health");
@@ -57,6 +57,7 @@ describe.skipIf(!redisUrl)("inline worker on Redis", () => {
     process.env.DM_WORKER_MODE = "inline";
     vi.clearAllMocks();
     handle.mockReset();
+    attach.mockResolvedValue({ checked: 0, bound: 0, failedAccounts: 0 });
     await getRedisConnection().flushdb();
   });
 
@@ -128,5 +129,21 @@ describe.skipIf(!redisUrl)("inline worker on Redis", () => {
     await add("a");
     await runTick();
     expect(handle).toHaveBeenCalledTimes(1);
+  });
+
+  it("sweeps right away when a reel was just bound", async () => {
+    await runTick();
+    attach.mockResolvedValueOnce({ checked: 1, bound: 1, failedAccounts: 0 });
+    await runTick();
+    expect(reconcile).toHaveBeenCalledTimes(2);
+  });
+
+  it("does the periodic work after a webhook, at most once a minute", async () => {
+    await add("a");
+    await runAfterWebhook();
+    await add("b");
+    await runAfterWebhook();
+    expect(handle.mock.calls.flat()).toEqual(["a", "b"]);
+    expect(attach).toHaveBeenCalledTimes(1);
   });
 });

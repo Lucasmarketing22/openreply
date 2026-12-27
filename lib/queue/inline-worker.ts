@@ -110,9 +110,18 @@ export async function claimTick(): Promise<boolean> {
 export async function runTick(): Promise<void> {
   if (!isInlineWorker()) return;
 
-  if (await acquire(SWEEP_LOCK_KEY, SWEEP_MIN_INTERVAL_SECONDS)) {
+  let bound = 0;
+  try {
+    bound = (await attachPendingNextReels()).bound;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error";
+    console.error("[Inline Worker] Next-reel check failed:", message);
+  }
+
+  // A reel that was just bound may already have comments, so sweep at once.
+  const sweepDue = await acquire(SWEEP_LOCK_KEY, SWEEP_MIN_INTERVAL_SECONDS);
+  if (bound > 0 || sweepDue) {
     try {
-      await attachPendingNextReels();
       await reconcileComments();
     } catch (error) {
       const message = error instanceof Error ? error.message : "Unknown error";
@@ -121,4 +130,15 @@ export async function runTick(): Promise<void> {
   }
 
   await drainDMQueue();
+}
+
+/**
+ * Work to do after a webhook: send first, then the periodic work when it is
+ * due. This keeps the timer-driven parts going even if the scheduler that
+ * calls /api/cron/tick is late or off.
+ */
+export async function runAfterWebhook(): Promise<void> {
+  if (!isInlineWorker()) return;
+  await drainDMQueue();
+  if (await claimTick()) await runTick();
 }

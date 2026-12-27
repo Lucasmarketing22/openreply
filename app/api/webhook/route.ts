@@ -4,7 +4,7 @@ import {
   parseCommentEvents,
   verifyWebhookSignature,
 } from "@/lib/meta/webhook";
-import { drainDMQueue } from "@/lib/queue/inline-worker";
+import { runAfterWebhook } from "@/lib/queue/inline-worker";
 import { processInstagramWebhook } from "@/lib/queue/process-webhook";
 import { isInlineWorker } from "@/lib/queue/worker-mode";
 
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
 
   // Runs once Meta has its answer, also when processing failed halfway: jobs
   // queued before the failure still have to be sent.
-  if (isInlineWorker()) after(drainDMQueue);
+  if (isInlineWorker()) after(runAfterWebhook);
 
   try {
     await processInstagramWebhook({ payload: payload as Parameters<typeof parseCommentEvents>[0], provider: 'META' });
