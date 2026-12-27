@@ -20,4 +20,4 @@ jobs:
       - name: Call the tick endpoint
         env:
           APP_URL: ${{ vars.APP_URL || 'https://openreply-delta-three.vercel.app' }}
-        run: curl --fail --silent --show-error --retry 3 --max-time 30 "$APP_URL/api/cron/tick"
+        run: curl --fail --silent --show-error --retry 4 --retry-all-errors --retry-delay 15 --max-time 20 "$APP_URL/api/cron/tick"
