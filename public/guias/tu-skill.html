@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu skill de Claude, lista para copiar</title>
+<meta name="description" content="El mensaje para que Claude aprenda a responder como vos. Copialo, pegalo y contestá.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111;line-height:1.45;background:#4a1fd6}
+section{padding:52px 20px}
+.in{max-width:620px;margin:0 auto}
+h1,h2{font-weight:900;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(44px,13vw,76px);color:#fff}h1 b{color:#ffe600;display:block}
+h2{font-size:clamp(34px,9.5vw,52px);margin-bottom:18px}
+.hero{background:repeating-conic-gradient(from 0deg at 50% 70%,#4a1fd6 0 9deg,#6a3bff 9deg 18deg)}
+.hero p{color:#fff;font-size:19px;margin:18px 0 26px;font-weight:500}
+.lime{background:#c6ff00}.dark{background:#111230;color:#fff}.dark h2{color:#ffe600}.orange{background:#ff5a00}
+.box{background:#fff;border-radius:20px;padding:20px;color:#111}
+.msg{white-space:pre-wrap;font-size:16.5px;overflow-wrap:anywhere}
+button{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;background:#ffe600;color:#111;font-family:inherit;font-weight:900;font-size:20px;line-height:1.2;padding:18px;cursor:pointer}
+.hero button{margin:0 0 18px}
+button:active{transform:scale(.98)}button.ok{background:#00b67a;color:#fff}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #111;outline-offset:3px}
+ol{list-style:none;display:grid;gap:14px}
+ol li{background:#fff;border-radius:18px;padding:18px 20px;display:flex;gap:16px;font-size:17px}
+ol i{flex:none;font-style:normal;font-weight:900;font-size:40px;line-height:1;color:#4a1fd6;width:28px}
+ol b{display:block;font-size:19px}
+.note{margin-top:18px;font-size:16px}
+.use{display:grid;gap:14px}.use .box button{font-size:17px;padding:14px;margin-top:12px}
+.use h3{font-size:21px;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
+details{border-top:2px solid #35376b;padding:16px 0;font-size:17px}summary{font-weight:800;cursor:pointer;font-size:18px}details p{margin-top:8px;color:#d5d6ee}
+.end{background:#4a1fd6;color:#fff;font-size:18px}.end a,.dark a{color:#ffe600;font-weight:800}
+</style>
+</head>
+<body>
+<section class="hero"><div class="in">
+<h1>Que Claude escriba <b>como vos.</b></h1>
+<p>Copiá este mensaje, pegalo en un chat nuevo de Claude y contestá lo que te pregunte.</p>
+<div class="box"><button data-c="m1">Copiar el mensaje</button><div class="msg" id="m1">Quiero crear una skill para responder a mis clientes como si escribiera yo.
+
+Antes de armarla, haceme estas preguntas de a una y esperá mi respuesta:
+1. Qué vendo y a quién.
+2. Cómo les hablo: de vos o de usted, con o sin emojis, corto o largo.
+3. Qué no quiero prometer nunca: fechas, descuentos, garantías.
+4. Qué me preguntan siempre y qué contesto.
+5. Dos o tres respuestas reales mías, para copiar mi forma de escribir.
+
+Reglas de la skill:
+- Escribí como en mis ejemplos.
+- Si te falta un dato, como un precio, un plazo o el stock, no lo inventes: preguntame.
+- Dame la respuesta lista para pegar, sin explicaciones.
+
+Con mis respuestas, creá la skill con el nombre responder-como-yo y dejámela lista para guardar. Después probémosla con un mensaje de un cliente.</div></div>
+</div></section>
+
+<section class="lime"><div class="in">
+<h2>Los 3 pasos</h2>
+<ol>
+<li><i>1</i><div><b>Prendé los archivos</b>En Claude, entrá a Configuración, Capacidades, y activá "Crear y editar archivos". En algunas cuentas dice "Creación de archivos y ejecución de código".</div></li>
+<li><i>2</i><div><b>Pegá el mensaje</b>Abrí un chat nuevo, pegalo y envialo.</div></li>
+<li><i>3</i><div><b>Contestá y guardá</b>Cuando Claude te entregue la skill, tocá Guardar. La vas a ver en <a href="https://claude.ai/customize/skills/yours">tu lista de skills</a>.</div></li>
+</ol>
+<p class="note">Funciona también con el plan gratis. Antes de pegar respuestas tuyas, borrá nombres, teléfonos y datos de tus clientes.</p>
+</div></section>
+
+<section class="orange"><div class="in">
+<h2>¿Y si no es para clientes?</h2>
+<div class="use">
+<div class="box"><h3>Para tus posteos</h3><div class="msg" id="m2">Quiero crear una skill para escribir los textos de mis posteos con mi forma de hablar. Preguntame de a una: de qué hablo, para quién, qué palabras no uso nunca y qué quiero que haga la gente al final. Después pedime tres textos míos de ejemplo. Con eso, creá la skill con el nombre mis-posteos y dejámela lista para guardar.</div><button data-c="m2">Copiar</button></div>
+<div class="box"><h3>Para tus mails</h3><div class="msg" id="m3">Quiero crear una skill para escribir mis mails de trabajo. Preguntame de a una: a quién le escribo, qué tan formal soy, cómo saludo y cómo cierro. Después pedime dos mails míos de ejemplo. Con eso, creá la skill con el nombre mis-mails y dejámela lista para guardar. Si te falta un dato, preguntame antes de escribir.</div><button data-c="m3">Copiar</button></div>
+<div class="box"><h3>Para lo que repitas</h3><div class="msg" id="m4">Quiero crear una skill para una tarea que repito siempre: [contá cuál]. Haceme de a una las preguntas que necesites para hacerla igual que yo, y pedime un ejemplo terminado. Con eso, creá la skill y dejámela lista para guardar.</div><button data-c="m4">Copiar</button></div>
+</div></div></section>
+
+<section class="dark"><div class="in">
+<h2>Si algo falla</h2>
+<details><summary>No me aparece Guardar</summary><p>Revisá el paso 1 y pedile: "Entregame la skill como archivo para guardarla". Si te da un ZIP, subilo desde <a href="https://claude.ai/plugins">claude.ai/plugins</a>.</p></details>
+<details><summary>La guardé y no la usa</summary><p>Fijate en tu lista que esté encendida. Después nombrala: "Usá la skill responder-como-yo y contestá este mensaje".</p></details>
+<details><summary>No suena a mí</summary><p>Pasale dos respuestas tuyas más y decile: "Actualizá la skill para que suene como estos ejemplos".</p></details>
+<details><summary>Mi cuenta es de una empresa</summary><p>Puede que la persona que la administra tenga que habilitar las skills.</p></details>
+</div></section>
+
+<section class="end"><div class="in">
+<h2>¿Quedó igual a vos?</h2>
+<p>Leé siempre la respuesta antes de mandarla. Y contame cómo te fue en <a href="https://www.instagram.com/pixelpiel/">@pixelpiel</a>.</p>
+</div></section>
+<script>
+document.querySelectorAll('button[data-c]').forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.c),t=el.textContent;
+    function done(ok){
+      b.textContent=ok?'¡Copiado! Pegalo en Claude':'Mantené apretado el texto para copiarlo';
+      b.classList.toggle('ok',ok);
+      setTimeout(function(){b.textContent=label;b.classList.remove('ok')},2600);
+    }
+    function old(){
+      var a=document.createElement('textarea');a.value=t;a.readOnly=true;
+      a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);
+      a.select();a.setSelectionRange(0,t.length);
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      a.remove();done(ok);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},old);else old();
+  });
+});
+</script>
+</body>
+</html>
