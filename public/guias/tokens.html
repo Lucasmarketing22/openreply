@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 herramientas para que Claude Code te rinda más</title>
+<meta name="description" content="Ponytail, Graphify, OmniRoute y Agent Skills: los enlaces y las líneas para instalarlas.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111;line-height:1.45;background:#4a1fd6}
+section{padding:48px 20px}.in{max-width:620px;margin:0 auto}
+h1,h2{font-weight:900;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(42px,12.5vw,74px);color:#fff}h1 b{color:#ffe600;display:block}
+h2{font-size:clamp(38px,11vw,58px)}
+.hero{background:repeating-conic-gradient(from 0deg at 50% 80%,#4a1fd6 0 9deg,#6a3bff 9deg 18deg)}
+.hero p{color:#fff;font-size:19px;margin-top:18px;font-weight:500}
+.n{font-weight:900;font-size:22px;margin-bottom:4px}.d{font-size:19px;font-weight:500;margin:12px 0 20px}
+.s1{background:#c6ff00}.s2{background:#ff5a00}.s3{background:#ffe600}.s4{background:#35d0ff}
+.box{background:#fff;border-radius:20px;padding:20px}.w{font-weight:700;font-size:17px;margin-bottom:12px}
+.cmd{background:#111230;border-radius:14px;padding:14px;margin-bottom:10px}
+code{display:block;color:#fff;font:15px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+button{margin-top:10px;width:100%;min-height:44px;border:0;border-radius:10px;background:#ffe600;color:#111;font-family:inherit;font-weight:900;font-size:16px;cursor:pointer}
+button.ok{background:#00b67a;color:#fff}
+.note{font-size:16px;margin:14px 0}
+.go{display:block;text-align:center;border:3px solid #111;border-radius:14px;padding:13px;color:#111;font-weight:900;font-size:17px;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #4a1fd6;outline-offset:3px}
+.end{background:#111230;color:#fff;font-size:18px}.end h2{color:#ffe600;margin-bottom:14px}.end a{color:#ffe600;font-weight:800}
+</style>
+</head>
+<body>
+<section class="hero"><div class="in"><h1>Que Claude Code <b>te rinda más.</b></h1><p>Los cuatro enlaces del video, con lo que hay que pegar para instalar cada uno. Hacelo desde la compu.</p></div></section>
+<section class="s1"><div class="in"><p class="n">1</p><h2>Ponytail</h2><p class="d">Hace que Claude escriba solo el código que hace falta. Según sus propias pruebas, usa un 45% menos de tokens.</p>
+<div class="box"><p class="w">Pegá las dos líneas en Claude Code, de a una:</p><div class="cmd"><code id="c1">/plugin marketplace add DietrichGebert/ponytail</code><button data-c="c1">Copiar</button></div><div class="cmd"><code id="c2">/plugin install ponytail@ponytail</code><button data-c="c2">Copiar</button></div><p class="note">Es el más fácil. Si vas a probar uno solo, empezá por este.</p><a class="go" href="https://github.com/DietrichGebert/ponytail">Ver Ponytail en GitHub</a></div></div></section><section class="s2"><div class="in"><p class="n">2</p><h2>Graphify</h2><p class="d">Le arma a Claude un mapa de tu proyecto, para que busque ahí en vez de volver a leer todo.</p>
+<div class="box"><p class="w">Pegá las dos primeras en la terminal y la tercera en Claude Code, dentro de tu proyecto:</p><div class="cmd"><code id="c3">uv tool install graphifyy</code><button data-c="c3">Copiar</button></div><div class="cmd"><code id="c4">graphify install</code><button data-c="c4">Copiar</button></div><div class="cmd"><code id="c5">/graphify .</code><button data-c="c5">Copiar</button></div><p class="note">Necesitás tener instalados Python y uv. "graphifyy" va con dos y: así se llama el paquete.</p><a class="go" href="https://github.com/Graphify-Labs/graphify">Ver Graphify en GitHub</a></div></div></section><section class="s3"><div class="in"><p class="n">3</p><h2>OmniRoute</h2><p class="d">Cuando llegás al límite, pasa tu pedido a otro proveedor. Muchos tienen plan gratis.</p>
+<div class="box"><p class="w">Pegalas en la terminal. La segunda lo abre:</p><div class="cmd"><code id="c6">npm install -g --ignore-scripts --include=optional omniroute</code><button data-c="c6">Copiar</button></div><div class="cmd"><code id="c7">omniroute</code><button data-c="c7">Copiar</button></div><p class="note">Necesitás Node.js. Después conectás tus proveedores desde el panel que se abre. <b>Ojo:</b> ahí ya no responde Claude y tu código pasa por otra empresa. Leé las condiciones de cada una y no lo uses con datos de clientes.</p><a class="go" href="https://github.com/cheaper-inference/OmniRoute">Ver OmniRoute en GitHub</a></div></div></section><section class="s4"><div class="in"><p class="n">4</p><h2>Agent Skills</h2><p class="d">26 skills de Addy Osmani para planificar, probar y revisar tu código.</p>
+<div class="box"><p class="w">Pegá las dos líneas en Claude Code, de a una:</p><div class="cmd"><code id="c8">/plugin marketplace add addyosmani/agent-skills</code><button data-c="c8">Copiar</button></div><div class="cmd"><code id="c9">/plugin install agent-skills@addy-agent-skills</code><button data-c="c9">Copiar</button></div><p class="note">Esta no baja el gasto por sí sola: te ayuda a hacerlo bien de entrada y no rehacer.</p><a class="go" href="https://github.com/addyosmani/agent-skills">Ver Agent Skills en GitHub</a></div></div></section>
+<section class="end"><div class="in"><h2>Antes de instalar</h2><p>Son gratis y de código abierto, pero las hacen otras personas. Mirá cada página, instalá una por vez y fijate cuánto gastás antes y después. ¿Dudas? Escribime en <a href="https://www.instagram.com/pixelpiel/">@pixelpiel</a>.</p></div></section>
+<script>
+document.querySelectorAll('button[data-c]').forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.c),t=el.textContent;
+    function done(ok){
+      b.textContent=ok?'¡Copiado!':'Mantené apretado el texto para copiarlo';
+      b.classList.toggle('ok',ok);
+      setTimeout(function(){b.textContent=label;b.classList.remove('ok')},2600);
+    }
+    function old(){
+      var a=document.createElement('textarea');a.value=t;a.readOnly=true;
+      a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);
+      a.select();a.setSelectionRange(0,t.length);
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      a.remove();done(ok);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},old);else old();
+  });
+});
+</script>
+</body>
+</html>
