@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El mega prompt para tus reels</title>
+<meta name="description" content="Conectá Metricool con Claude y armá 7 días de reels con tu estilo. Copialo y pegalo.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111;line-height:1.45;background:#4a1fd6}
+section{padding:52px 20px}
+.in{max-width:620px;margin:0 auto}
+h1,h2{font-weight:900;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(44px,13vw,76px);color:#fff}h1 b{color:#ffe600;display:block}
+h2{font-size:clamp(34px,9.5vw,52px);margin-bottom:18px}
+.hero{background:repeating-conic-gradient(from 0deg at 50% 70%,#4a1fd6 0 9deg,#6a3bff 9deg 18deg)}
+.hero p{color:#fff;font-size:19px;margin:18px 0 26px;font-weight:500}
+.lime{background:#c6ff00}.dark{background:#111230;color:#fff}.dark h2{color:#ffe600}.orange{background:#ff5a00}
+.box{background:#fff;border-radius:20px;padding:20px;color:#111}
+.msg{white-space:pre-wrap;font-size:16.5px;overflow-wrap:anywhere}
+button{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;background:#ffe600;color:#111;font-family:inherit;font-weight:900;font-size:20px;line-height:1.2;padding:18px;cursor:pointer}
+.hero button{margin:0 0 18px}
+button:active{transform:scale(.98)}button.ok{background:#00b67a;color:#fff}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #111;outline-offset:3px}
+ol{list-style:none;display:grid;gap:14px}
+ol li{background:#fff;border-radius:18px;padding:18px 20px;display:flex;gap:16px;font-size:17px}
+ol i{flex:none;font-style:normal;font-weight:900;font-size:40px;line-height:1;color:#4a1fd6;width:28px}
+ol b{display:block;font-size:19px}
+.note{margin-top:18px;font-size:16px}
+.use{display:grid;gap:14px}.use .box button{font-size:17px;padding:14px;margin-top:12px}
+.use h3{font-size:21px;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
+details{border-top:2px solid #35376b;padding:16px 0;font-size:17px}summary{font-weight:800;cursor:pointer;font-size:18px}details p{margin-top:8px;color:#d5d6ee}
+.end{background:#4a1fd6;color:#fff;font-size:18px}.end a,.dark a{color:#ffe600;font-weight:800}
+.addr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<section class="hero"><div class="in">
+<h1>7 días de reels, <b>con tu estilo.</b></h1>
+<p>Primero conectá tu Instagram con Claude. Después copiá el mega prompt y pegalo en un chat nuevo.</p>
+<div class="box"><div>La dirección de Metricool:</div><div class="addr" id="u1">https://ai.metricool.com/mcp</div><button data-c="u1" style="margin:16px 0 0">Copiar la dirección</button></div>
+</div></section>
+
+<section class="lime"><div class="in">
+<h2>Conectalo una vez</h2>
+<ol>
+<li><i>1</i><div><b>Prepará Metricool</b>Creá tu cuenta en <a href="https://metricool.com/">metricool.com</a> y conectá ahí tu Instagram. El plan gratis alcanza para empezar.</div></li>
+<li><i>2</i><div><b>Agregá el conector</b>En la compu, abrí <a href="https://claude.ai/customize/connectors">los conectores de Claude</a>. Tocá Add y después Add custom connector.</div></li>
+<li><i>3</i><div><b>Pegá la dirección</b>Nombre: Metricool. Dirección: la que copiaste arriba.</div></li>
+<li><i>4</i><div><b>Dale permiso</b>Tocá Connect, entrá con tu cuenta de Metricool y aceptá. Tiene que figurar como conectado.</div></li>
+</ol>
+<p class="note">Los botones pueden aparecer en español. Con Claude gratis podés tener un solo conector de este tipo.</p>
+</div></section>
+
+<section class="orange"><div class="in">
+<h2>El mega prompt</h2>
+<div class="box"><button data-c="m1" style="margin:0 0 18px">Copiar el mega prompt</button><div class="msg" id="m1">Sos mi estratega y guionista de Instagram. Vas a revisar mi cuenta con Metricool, ver qué funciona en mi rubro y armarme 7 días de reels con mi estilo.
+
+REGLAS
+- Usá solo datos reales. Si un número no está en Metricool, decilo. No inventes métricas, cuentas ni enlaces.
+- Separá siempre lo que viste en mis datos de lo que es una suposición tuya.
+- No publiques ni programes nada sin que yo te diga que sí.
+- Escribí como hablo yo: copiá el tono de mis textos.
+- Trabajá por pasos. Al final de cada paso, mostrame el resultado y seguí, salvo donde dice ESPERAME.
+
+PASO 1. MI CUENTA
+Confirmá que Metricool está conectado y decime qué cuenta de Instagram ves. Si hay más de una, preguntame cuál usar. Si no está conectado, frená y avisame.
+Después traé mis reels de los últimos 30 días con sus vistas, alcance, me gusta, comentarios, guardados, compartidos y tiempo de visualización, si están disponibles.
+Dame una tabla con los 3 mejores y los 3 peores, y en 5 líneas: de qué hablo, cómo hablo, qué ganchos uso, qué duración me rinde y qué debería dejar de hacer.
+Si tengo menos de 5 reels, decímelo y pedime 2 textos míos y 2 cuentas que me gusten.
+
+Con eso, decime cuál creés que es mi rubro, mi público y mi objetivo. ESPERAME: quiero corregirlos antes de seguir.
+
+PASO 2. MI RUBRO
+Buscá en la web qué temas, ganchos y formatos de reels están funcionando ahora en mi rubro y en mi idioma. Si en Metricool tengo competidores cargados, mirá también sus datos.
+Dame 5 patrones. En cada uno: qué es, por qué funciona, dónde lo viste (con enlace) y cómo lo adapto sin copiar a nadie.
+
+PASO 3. EL PLAN DE 7 DÍAS
+Armá una tabla con 7 reels, uno por día: día, hora, tema, gancho, formato y objetivo (alcance, guardados, comentarios o ventas).
+Elegí las horas con los mejores horarios de mi cuenta según Metricool. Cruzá lo que ya me funciona con los patrones del paso 2. Que no haya dos ganchos iguales.
+ESPERAME: quiero aprobar o cambiar los temas.
+
+PASO 4. LOS 7 REELS
+Para cada uno dame:
+1. Tres ganchos de menos de 3 segundos, y marcá el mejor.
+2. El guion completo de 20 a 40 segundos, palabra por palabra, listo para leer.
+3. Tabla segundo a segundo: qué se dice, qué se ve y qué texto va en pantalla.
+4. La animación: qué elementos se mueven, cómo entran, cómo salen, colores y tipografía. Usá el mismo estilo en los 7.
+5. El texto del posteo, con un solo pedido al final, y 3 a 5 hashtags.
+6. Qué métrica mirar a las 48 horas.
+
+PASO 5. LAS ANIMACIONES
+Empezá por el reel del día 1. Creá la animación en formato vertical, 1080 x 1920, con los textos grandes y lejos de los bordes.
+Si podés generar un MP4, entregámelo. Si no, hacela como una página animada que pueda grabar de la pantalla.
+ESPERAME: cuando apruebe el estilo, seguí con los otros 6, de a uno.
+
+PASO 6. PUBLICAR
+Preguntame si quiero que los programes en Metricool, uno por día.
+Si te digo que sí, pedime el video terminado de cada día con un enlace que puedas usar, por ejemplo de Google Drive conectado a Metricool.
+Antes de programar, mostrame una tabla con video, texto, día y hora, y esperá mi OK. Después confirmame cuáles quedaron programados.
+
+Empezá ahora por el paso 1.</div><button data-c="m1">Copiar el mega prompt</button></div>
+</div></section>
+
+<section class="dark"><div class="in">
+<h2>Antes de empezar</h2>
+<details open><summary>¿Publica solo?</summary><p>Solo si le decís que sí. Para programar un reel, Metricool necesita el video terminado en un enlace que pueda abrir, como uno de Google Drive conectado a tu cuenta.</p></details>
+<details><summary>¿Hace el video completo?</summary><p>Escribe los ganchos y los guiones, y arma animaciones. Según tu plan, te las da como video o como una página para grabar de la pantalla. Si salís hablando a cámara, esa parte la grabás vos.</p></details>
+<details><summary>Claude no ve mi Instagram</summary><p>Fijate que esté conectado dentro de Metricool. Después, en el chat, tocá el + y revisá que Metricool esté encendido.</p></details>
+<details><summary>Se cortó a la mitad</summary><p>Escribile "seguí desde donde quedaste". Con el plan gratis puede que tengas que esperar un rato y continuar después.</p></details>
+<details><summary>Me muestra pocos datos</summary><p>El plan gratis de Metricool guarda 30 días de datos y permite programar hasta 20 publicaciones por mes.</p></details>
+</div></section>
+
+<section class="end"><div class="in">
+<h2>¿Salió tu primer reel?</h2>
+<p>Leé todo antes de publicarlo y cambiá lo que no suene a vos. Después contame cómo te fue en <a href="https://www.instagram.com/pixelpiel/">@pixelpiel</a>.</p>
+</div></section>
+<script>
+document.querySelectorAll('button[data-c]').forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.c),t=el.textContent;
+    function done(ok){
+      b.textContent=ok?'¡Copiado! Pegalo en Claude':'Mantené apretado el texto para copiarlo';
+      b.classList.toggle('ok',ok);
+      setTimeout(function(){b.textContent=label;b.classList.remove('ok')},2600);
+    }
+    function old(){
+      var a=document.createElement('textarea');a.value=t;a.readOnly=true;
+      a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);
+      a.select();a.setSelectionRange(0,t.length);
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      a.remove();done(ok);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},old);else old();
+  });
+});
+</script>
+</body>
+</html>
