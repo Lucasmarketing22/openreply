@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los seis pedidos del bondi</title>
+<meta name="description" content="Seis pedidos para que Claude convierta una escena 3D simple en una que parece de película. Copialos y pegalos.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#111;line-height:1.45;background:#4a1fd6}
+section{padding:52px 20px}
+.in{max-width:620px;margin:0 auto}
+h1,h2{font-weight:900;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(44px,13vw,76px);color:#fff}h1 b{color:#ffe600;display:block}
+h2{font-size:clamp(34px,9.5vw,52px);margin-bottom:18px}
+.hero{background:repeating-conic-gradient(from 0deg at 50% 70%,#4a1fd6 0 9deg,#6a3bff 9deg 18deg)}
+.hero p{color:#fff;font-size:19px;margin:18px 0 26px;font-weight:500}
+.lime{background:#c6ff00}.dark{background:#111230;color:#fff}.dark h2{color:#ffe600}.orange{background:#ff5a00}
+.box{background:#fff;border-radius:20px;padding:20px;color:#111}
+.msg{white-space:pre-wrap;font-size:16.5px;overflow-wrap:anywhere}
+button{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;background:#ffe600;color:#111;font-family:inherit;font-weight:900;font-size:20px;line-height:1.2;padding:18px;cursor:pointer}
+.hero button{margin:0 0 18px}
+button:active{transform:scale(.98)}button.ok{background:#00b67a;color:#fff}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #111;outline-offset:3px}
+ol{list-style:none;display:grid;gap:14px}
+ol li{background:#fff;border-radius:18px;padding:18px 20px;display:flex;gap:16px;font-size:17px}
+ol i{flex:none;font-style:normal;font-weight:900;font-size:40px;line-height:1;color:#4a1fd6;width:28px}
+ol b{display:block;font-size:19px}
+.note{margin-top:18px;font-size:16px}
+.use{display:grid;gap:14px}.use .box button{font-size:17px;padding:14px;margin-top:12px}
+.use h3{font-size:21px;font-weight:900;letter-spacing:-.02em;margin-bottom:6px}
+details{border-top:2px solid #35376b;padding:16px 0;font-size:17px}summary{font-weight:800;cursor:pointer;font-size:18px}details p{margin-top:8px;color:#d5d6ee}
+.end{background:#4a1fd6;color:#fff;font-size:18px}.end a,.dark a{color:#ffe600;font-weight:800}
+</style>
+</head>
+<body>
+<section class="hero"><div class="in">
+<h1>El mismo bondi, <b>seis pedidos.</b></h1>
+<p>Copiá y pegá de a uno, en el mismo chat de Claude. Mirá el resultado antes de pasar al siguiente.</p>
+</div></section>
+
+<section class="lime"><div class="in">
+<h2>Primero, la escena</h2>
+<div class="box"><button data-c="p0" style="margin:0 0 16px">Copiar</button><div class="msg" id="p0">Creá una escena 3D de un colectivo argentino (un "bondi") parado en una avenida de noche, para video vertical 9:16.
+
+Reglas:
+- Un solo archivo HTML con Three.js que pueda abrir y ver funcionando acá mismo.
+- Todo generado con código: sin imágenes, modelos ni texturas de afuera.
+- El colectivo con carrocería, ventanas, ruedas, faros y cartel de línea. La avenida con veredas, faroles, carteles y edificios.
+- La cámara gira despacio alrededor del colectivo.
+- Dejá el código ordenado, porque te voy a pedir mejoras de a una.</div></div>
+</div></section>
+
+<section class="orange"><div class="in">
+<h2>Los seis pedidos</h2>
+<div class="use"><div class="box"><h3>1. Lluvia hecha con código</h3><button data-c="p1" style="margin:0 0 16px">Copiar</button><div class="msg" id="p1">Agregá lluvia calculada con código: miles de gotas que caen con un poco de viento, salpican al tocar el piso y el techo del colectivo y hacen ondas en los charcos.
+
+No cambies lo que ya funciona. Devolveme el archivo completo y probá que no tenga errores.</div></div><div class="box"><h3>2. Texturas PBR</h3><button data-c="p2" style="margin:0 0 16px">Copiar</button><div class="msg" id="p2">Usá materiales PBR y generá las texturas con código: pintura de chapa gastada, óxido en los bordes y abajo, vidrio, goma de las ruedas y asfalto con grano. Cada material con su rugosidad, metalicidad y relieve.
+
+No cambies lo que ya funciona. Devolveme el archivo completo y probá que no tenga errores.</div></div><div class="box"><h3>3. Reflejos</h3><button data-c="p3" style="margin:0 0 16px">Copiar</button><div class="msg" id="p3">Hacé que el asfalto esté mojado y refleje como un espejo: el colectivo, las luces y los carteles, con charcos más nítidos que el resto y el reflejo movido por las gotas. Sumá un mapa de entorno para que la chapa y los vidrios también reflejen.
+
+No cambies lo que ya funciona. Devolveme el archivo completo y probá que no tenga errores.</div></div><div class="box"><h3>4. Luces con resplandor</h3><button data-c="p4" style="margin:0 0 16px">Copiar</button><div class="msg" id="p4">Encendé las luces: faros, luces traseras, interior y cartel del colectivo, carteles de neón y faroles de toda la avenida. Agregá resplandor (bloom) sin quemar los blancos.
+
+No cambies lo que ya funciona. Devolveme el archivo completo y probá que no tenga errores.</div></div><div class="box"><h3>5. Luz volumétrica</h3><button data-c="p5" style="margin:0 0 16px">Copiar</button><div class="msg" id="p5">Agregá neblina y luz volumétrica: conos de luz visibles saliendo de los faros y de los faroles, con las gotas brillando cuando pasan por adentro.
+
+No cambies lo que ya funciona. Devolveme el archivo completo y probá que no tenga errores.</div></div><div class="box"><h3>6. Corrección de color</h3><button data-c="p6" style="margin:0 0 16px">Copiar</button><div class="msg" id="p6">Hacé una corrección de color de película: sombras frías, luces cálidas, más contraste, viñeta y un grano muy suave. Si la compu no da, bajá la cantidad de gotas y la resolución de los reflejos antes que quitar efectos.
+
+No cambies lo que ya funciona. Devolveme el archivo completo y probá que no tenga errores.</div></div></div>
+</div></section>
+
+<section class="dark"><div class="in">
+<h2>Si algo falla</h2>
+<details open><summary>No me queda igual que en el video</summary><p>Es normal: Claude escribe el código de nuevo cada vez. Decile qué querés cambiar, una cosa por mensaje.</p></details>
+<details><summary>Pantalla negra o no se mueve</summary><p>Escribile: "Se ve la pantalla negra. Revisá los errores y corregilo". Si tenés el mensaje de error, pegalo.</p></details>
+<details><summary>Va muy lenta</summary><p>Pedile: "Optimizala para que ande fluida en mi compu". Conviene usar una computadora y no el celular.</p></details>
+<details><summary>Se cortó a la mitad</summary><p>Escribile "seguí desde donde quedaste". Son pedidos largos: con el plan gratis puede que tengas que esperar y continuar después.</p></details>
+</div></section>
+
+<section class="end"><div class="in">
+<h2>¿Cómo te quedó?</h2>
+<p>Grabá la pantalla y mostrámelo en <a href="https://www.instagram.com/pixelpiel/">@pixelpiel</a>.</p>
+</div></section>
+<script>
+document.querySelectorAll('button[data-c]').forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.dataset.c),t=el.textContent;
+    function done(ok){
+      b.textContent=ok?'¡Copiado! Pegalo en Claude':'Mantené apretado el texto para copiarlo';
+      b.classList.toggle('ok',ok);
+      setTimeout(function(){b.textContent=label;b.classList.remove('ok')},2600);
+    }
+    function old(){
+      var a=document.createElement('textarea');a.value=t;a.readOnly=true;
+      a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);
+      a.select();a.setSelectionRange(0,t.length);
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      a.remove();done(ok);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},old);else old();
+  });
+});
+</script>
+</body>
+</html>
